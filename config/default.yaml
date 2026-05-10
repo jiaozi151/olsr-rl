@@ -1,0 +1,19 @@
+# FANET Simulation Configuration
+
+num_nodes: 50
+area_size: [1000, 1000, 100]
+duration: 600.0
+dt: 1.0
+seed: 42
+mobility_model: "random_waypoint"  # "random_waypoint" | "gauss_markov"
+routing_protocol: "olsr"           # "olsr" | "aodv"
+
+freq_ghz: 2.4
+tx_power_dbm: 20.0
+noise_figure: 5.0
+
+rl_enabled: false
+rl_algorithm: "q_learning"
+learning_rate: 0.01
+discount: 0.95
+epsilon: 0.1
