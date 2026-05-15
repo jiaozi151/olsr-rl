@@ -1,4 +1,4 @@
-# FANET Simulation Configuration
+# FANET Simulation Configuration — Air-Ground Cooperative Network
 
 num_nodes: 50
 area_size: [1000, 1000, 100]
@@ -12,6 +12,16 @@ freq_ghz: 2.4
 tx_power_dbm: 20.0
 noise_figure: 5.0
 
+# ── Heterogeneous deployment ──
+uav_ratio: 0.4          # fraction of UAVs (rest are ground vehicles)
+block_size: 200          # road grid block size (meters)
+uav_altitude_min: 50     # UAV patrol altitude (m)
+uav_altitude_max: 150
+uav_speed_range: [10, 30]    # m/s
+vehicle_speed_range: [5, 15]  # m/s
+turn_probability: 0.3    # probability vehicle turns at intersection
+
+# ── RL (stub) ──
 rl_enabled: false
 rl_algorithm: "q_learning"
 learning_rate: 0.01

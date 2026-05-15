@@ -1,7 +1,8 @@
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
+
+from .node_types import NodeType
 
 
 @dataclass
@@ -21,6 +22,7 @@ class Position:
 class Node:
     node_id: int
     position: Position
+    node_type: NodeType = NodeType.UAV
     velocity: np.ndarray = field(default_factory=lambda: np.zeros(3))
     tx_power: float = 20.0  # dBm
     rx_sensitivity: float = -90.0  # dBm
@@ -36,7 +38,8 @@ class Node:
     def move(self, dt: float) -> None:
         self.position.x += self.velocity[0] * dt
         self.position.y += self.velocity[1] * dt
-        self.position.z += self.velocity[2] * dt
+        if self.node_type == NodeType.UAV:
+            self.position.z += self.velocity[2] * dt
 
     def is_neighbor(self, other: "Node") -> bool:
         return self.position.distance_to(other.position) <= min(self.max_range, other.max_range)
